@@ -11,6 +11,11 @@ class ListNode {
         this.val = val;
         this.next = null;
     }
+
+    ListNode(int val, ListNode next) {
+        this.val = val;
+        this.next = next;
+    }
 }
 
 class Solution {
@@ -122,7 +127,7 @@ class Solution {
 //        return head;
 //    }
 
-////    3.2:- Approach 2: Relinking Nodes
+    /// /    3.2:- Approach 2: Relinking Nodes
 //    public ListNode sortList(ListNode head) {
 //        if (head == null || head.next == null) {
 //            return head;
@@ -165,6 +170,68 @@ class Solution {
 //        }
 //        return twoDummy.next;
 //    }
+
+////    4.1:-Approach 1
+//    public ListNode removeNthFromEnd(ListNode head, int n) {
+//        int length = 0;
+//        ListNode current = head;
+//        while(current != null){
+//            length++;
+//            current = current.next;
+//        }
+//
+//        int steps = length-n;
+
+    /// /        //firstway
+    /// /        ListNode prev = new ListNode(0, head);
+    /// /        for(int i=1; i<=steps; i++){
+    /// /            prev = prev.next;
+    /// /        }
+    /// /        prev.next = prev.next.next;
+    /// /        return head;
+//        //second way
+//        ListNode prev = head;
+//        while(prev != null){
+//            steps--;
+//            if(steps==0){
+//                break;
+//            }
+//            prev = prev.next;
+//        }
+//        prev.next=prev.next.next;
+//        return head;
+//    }
+
+    /// /    4.2:- Approach 2
+//    public ListNode removeNthFromEnd(ListNode head, int n) {
+//        ListNode fast = head;
+//        ListNode slow = head;
+//        for(int i=0; i<n; i++){
+//            fast=fast.next;
+//        }
+//
+//        while (fast.next != null){
+//            fast=fast.next;
+//            slow=slow.next;
+//        }
+//        slow.next = slow.next.next;
+//        return head;
+//    }
+
+//    5.1:-> Brute Force Approach(usimg stack)
+
+//    5.2:-> Optimal Approach 1->2->3->4->5
+    public ListNode reverseList(ListNode head) {
+        ListNode prev = null;
+        ListNode current = head;
+        while (current != null){
+            ListNode front = current.next;
+            current.next=prev;
+            prev=current;
+            current=front;
+        }
+        return prev;
+    }
 }
 
 class logicBuilding {
@@ -215,6 +282,21 @@ class logicBuilding {
 //        Solution sol = new Solution();
 //        ListNode answer= sol.sortList(head);
 //        printList(answer);
+
+////        4. Remove the Nth Node from the End of a Linked List
+//        int[] arr = {1, 2, 3, 4, 5};
+//        int n = 2;
+//        ListNode head = buildList(arr);
+//        Solution sol = new Solution();
+//        head = sol.removeNthFromEnd(head, n);
+//        printList(head);
+
+//        5.Reverse a Singly Linked List
+        int[] arr = {1, 2, 3, 4, 5};
+        ListNode head = buildList(arr);
+        Solution sol = new Solution();
+        head = sol.reverseList(head);
+        printList(head);
 
     }
 }
